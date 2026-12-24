@@ -59,7 +59,7 @@
     }
     return {
       version: 1,
-      theme: 'light',
+      theme: 'dark',
       targets,
       sessions: [], // { id, date: 'YYYY-MM-DD', split: 'A'|'B'|'C', notes, exercises: [], updatedAt }
       drafts: {},   // key `${date}_${split}` -> { date, split, notes, exercises: [] }
@@ -74,7 +74,7 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return base;
 
-      base.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+      base.theme = parsed.theme === 'light' ? 'light' : 'dark';
 
       if (parsed.targets && typeof parsed.targets === 'object') {
         for (const m of DEFAULT_MUSCLES) {
@@ -340,6 +340,12 @@
     historyList: $('#history-list'),
     // Ajustes
     targetsEditor: $('#targets-editor'),
+    plateTarget: $('#plate-target'),
+    plateBar: $('#plate-bar'),
+    plateResult: $('#plate-result'),
+    rmWeight: $('#rm-weight'),
+    rmReps: $('#rm-reps'),
+    rmResult: $('#rm-result'),
     btnExportJson: $('#btn-export-json'),
     btnImportJson: $('#btn-import-json'),
     inputImportJson: $('#input-import-json'),
@@ -411,7 +417,11 @@
 
     if (tab === 'semana') renderWeekView();
     if (tab === 'historial') renderHistoryView();
-    if (tab === 'ajustes') renderTargetsEditor();
+    if (tab === 'ajustes') {
+      renderTargetsEditor();
+      renderPlateCalculator();
+      renderRmEstimator();
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -1065,6 +1075,110 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Iron Tools: Plate Calculator & 1RM Estimator (Ajustes)
+  // ---------------------------------------------------------------------------
+  const PLATE_SPECS = [
+    { weight: 25, cls: 'p-25', label: '25' },
+    { weight: 20, cls: 'p-20', label: '20' },
+    { weight: 15, cls: 'p-15', label: '15' },
+    { weight: 10, cls: 'p-10', label: '10' },
+    { weight: 5, cls: 'p-5', label: '5' },
+    { weight: 2.5, cls: 'p-25d', label: '2.5' },
+    { weight: 1.25, cls: 'p-125', label: '1.25' },
+  ];
+
+  function roundHalf(val) {
+    return Math.round(val * 2) / 2;
+  }
+
+  function fmtKg(val) {
+    return Number.isInteger(val) ? String(val) : val.toFixed(1).replace(/\.0$/, '');
+  }
+
+  function renderPlateCalculator() {
+    if (!els.plateResult) return;
+    const targetRaw = els.plateTarget ? parseFloat(els.plateTarget.value) : 80;
+    const barRaw = els.plateBar ? parseFloat(els.plateBar.value) : 20;
+    const bar = Number.isFinite(barRaw) && barRaw > 0 ? barRaw : 20;
+
+    if (!Number.isFinite(targetRaw) || targetRaw <= 0) {
+      els.plateResult.innerHTML = '<span class="muted">Introduce un peso objetivo válido.</span>';
+      return;
+    }
+
+    if (targetRaw < bar) {
+      els.plateResult.innerHTML = `<span class="muted">El objetivo (${fmtKg(targetRaw)} kg) es menor que la barra (${fmtKg(bar)} kg).</span>`;
+      return;
+    }
+
+    const perSide = (targetRaw - bar) / 2;
+    if (perSide < 0.001) {
+      els.plateResult.innerHTML = `<div class="plate-visual"><span class="muted">Solo la barra (${fmtKg(bar)} kg), sin discos.</span></div>`;
+      return;
+    }
+
+    let remaining = Math.round(perSide * 1000); // milligrams-like integer math
+    const chips = [];
+    for (const p of PLATE_SPECS) {
+      const pInt = Math.round(p.weight * 1000);
+      while (remaining >= pInt) {
+        chips.push(p);
+        remaining -= pInt;
+      }
+    }
+
+    const leftoverKg = remaining / 1000;
+    const chipsHtml = chips
+      .map((p) => `<span class="plate-chip ${p.cls}" title="${p.label} kg">${p.label}</span>`)
+      .join('');
+
+    const remainderNote = leftoverKg > 0.01
+      ? `<p class="muted plate-remainder">Sobra ${fmtKg(roundHalf(leftoverKg))} kg/lado sin ajustar (total exacto: ${fmtKg(bar + (perSide - leftoverKg) * 2)} kg).</p>`
+      : '';
+
+    els.plateResult.innerHTML = `
+      <div class="plate-summary">
+        <span class="muted">Por lado:</span>
+        <strong class="mono">${fmtKg(perSide)} kg</strong>
+      </div>
+      <div class="plate-visual" aria-label="Discos por lado">${chipsHtml || '<span class="muted">Sin discos exactos (mínimo 1.25 kg/lado).</span>'}</div>
+      ${remainderNote}
+    `;
+  }
+
+  function renderRmEstimator() {
+    if (!els.rmResult) return;
+    const w = els.rmWeight ? parseFloat(els.rmWeight.value) : 80;
+    const reps = els.rmReps ? parseInt(els.rmReps.value, 10) : 8;
+
+    if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(reps) || reps < 1) {
+      els.rmResult.innerHTML = '<span class="muted">Introduce carga y repeticiones válidas.</span>';
+      return;
+    }
+
+    const clampedReps = Math.min(30, Math.max(1, reps));
+    const raw1RM = clampedReps === 1 ? w : w * (1 + clampedReps / 30);
+    const est = roundHalf(raw1RM);
+    const p90 = roundHalf(est * 0.9);
+    const p80 = roundHalf(est * 0.8);
+    const p70 = roundHalf(est * 0.7);
+
+    els.rmResult.innerHTML = `
+      <div class="rm-readout">
+        <div class="rm-main">
+          <span class="rm-label">1RM estimado (Epley)</span>
+          <strong class="rm-value mono">${fmtKg(est)} kg</strong>
+        </div>
+        <div class="rm-percents mono">
+          <span>90%: <strong>${fmtKg(p90)} kg</strong></span>
+          <span>80%: <strong>${fmtKg(p80)} kg</strong></span>
+          <span>70%: <strong>${fmtKg(p70)} kg</strong></span>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------------------------------------------------------------------
   // Backup: Export JSON / Import JSON / Export CSV / Seed Demo / Clear All
   // ---------------------------------------------------------------------------
   function downloadFile(filename, content, mimeType) {
@@ -1096,7 +1210,7 @@
           return;
         }
         const next = defaultState();
-        next.theme = parsed.theme === 'dark' ? 'dark' : state.theme;
+        next.theme = parsed.theme === 'light' || parsed.theme === 'dark' ? parsed.theme : state.theme;
         if (parsed.targets && typeof parsed.targets === 'object') {
           for (const m of DEFAULT_MUSCLES) {
             const t = parsed.targets[m.id];
@@ -1467,6 +1581,12 @@
       showToast(`Objetivo de ${getMuscleById(muscleId).name} actualizado`);
     });
 
+    // Iron Tools (Calculadoras)
+    els.plateTarget?.addEventListener('input', renderPlateCalculator);
+    els.plateBar?.addEventListener('change', renderPlateCalculator);
+    els.rmWeight?.addEventListener('input', renderRmEstimator);
+    els.rmReps?.addEventListener('input', renderRmEstimator);
+
     // Backup & Demo buttons
     els.btnExportJson?.addEventListener('click', exportJSON);
     if (els.btnImportJson && els.btnImportJson.tagName !== 'LABEL') {
@@ -1493,6 +1613,8 @@
     renderWeekView();
     renderHistoryView();
     renderTargetsEditor();
+    renderPlateCalculator();
+    renderRmEstimator();
     bindEvents();
   }
 
