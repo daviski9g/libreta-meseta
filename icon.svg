@@ -1,11 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Libreta Meseta">
-  <rect width="128" height="128" rx="28" fill="#F6F2E9"/>
-  <rect x="20" y="18" width="88" height="92" rx="14" fill="#FFFCF5" stroke="#1C1A17" stroke-width="5"/>
-  <line x1="36" y1="18" x2="36" y2="110" stroke="#1C1A17" stroke-width="3.5" stroke-opacity="0.18"/>
-  <rect x="80" y="18" width="14" height="32" rx="2" fill="#B85032"/>
-  <polygon points="80,50 87,43 94,50" fill="#FFFCF5"/>
-  <line x1="48" y1="62" x2="90" y2="62" stroke="#1C1A17" stroke-width="4" stroke-linecap="round" stroke-opacity="0.2"/>
-  <line x1="48" y1="76" x2="84" y2="76" stroke="#1C1A17" stroke-width="4" stroke-linecap="round" stroke-opacity="0.2"/>
-  <line x1="48" y1="90" x2="72" y2="90" stroke="#B85032" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M46 46 L54 34 L62 46 L70 34" fill="none" stroke="#1C1A17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Forja Meseta · Disco Olímpico 20 KG">
+  <rect width="128" height="128" rx="28" fill="#0D0D0E"/>
+  <!-- Outer calibrated rim -->
+  <circle cx="64" cy="64" r="50" fill="#18181B" stroke="#C83E2B" stroke-width="6"/>
+  <circle cx="64" cy="64" r="41" fill="none" stroke="#2E2E34" stroke-width="2"/>
+  <circle cx="64" cy="64" r="34" fill="#111114" stroke="#C83E2B" stroke-width="1.5" stroke-opacity="0.55"/>
+  <!-- Calibration bolts / notches -->
+  <circle cx="64" cy="24" r="2.2" fill="#9B9A96"/>
+  <circle cx="64" cy="104" r="2.2" fill="#9B9A96"/>
+  <circle cx="24" cy="64" r="2.2" fill="#9B9A96"/>
+  <circle cx="104" cy="64" r="2.2" fill="#9B9A96"/>
+  <!-- Subtle grip arcs -->
+  <path d="M40 40 A34 34 0 0 1 56 31" fill="none" stroke="#F2EFE9" stroke-width="1.5" stroke-opacity="0.22" stroke-linecap="round"/>
+  <path d="M88 88 A34 34 0 0 1 72 97" fill="none" stroke="#F2EFE9" stroke-width="1.5" stroke-opacity="0.22" stroke-linecap="round"/>
+  <!-- Stamped lettering -->
+  <text x="64" y="42" text-anchor="middle" fill="#F2EFE9" font-family="Arial Narrow, Oswald, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">20 KG</text>
+  <text x="64" y="94" text-anchor="middle" fill="#C89D46" font-family="Arial Narrow, Oswald, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.8">FORJA</text>
+  <!-- Center steel sleeve / bore -->
+  <circle cx="64" cy="64" r="14" fill="#2C2C32" stroke="#9B9A96" stroke-width="2"/>
+  <circle cx="64" cy="64" r="8.5" fill="#0D0D0E"/>
 </svg>
