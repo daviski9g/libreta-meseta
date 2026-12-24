@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Libreta Meseta">
+  <rect width="128" height="128" rx="28" fill="#F6F2E9"/>
+  <rect x="20" y="18" width="88" height="92" rx="14" fill="#FFFCF5" stroke="#1C1A17" stroke-width="5"/>
+  <line x1="36" y1="18" x2="36" y2="110" stroke="#1C1A17" stroke-width="3.5" stroke-opacity="0.18"/>
+  <rect x="80" y="18" width="14" height="32" rx="2" fill="#B85032"/>
+  <polygon points="80,50 87,43 94,50" fill="#FFFCF5"/>
+  <line x1="48" y1="62" x2="90" y2="62" stroke="#1C1A17" stroke-width="4" stroke-linecap="round" stroke-opacity="0.2"/>
+  <line x1="48" y1="76" x2="84" y2="76" stroke="#1C1A17" stroke-width="4" stroke-linecap="round" stroke-opacity="0.2"/>
+  <line x1="48" y1="90" x2="72" y2="90" stroke="#B85032" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M46 46 L54 34 L62 46 L70 34" fill="none" stroke="#1C1A17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
