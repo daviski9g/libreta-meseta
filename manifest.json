@@ -1,14 +1,14 @@
 {
-  "name": "Libreta Meseta",
-  "short_name": "Meseta",
-  "description": "Libreta de gimnasio para registrar sesiones y series directas semanales bajo la doctrina La Meseta.",
+  "name": "Forja Meseta",
+  "short_name": "Forja",
+  "description": "Cuaderno de entrenamiento de hierro y conteo estricto de series directas · Forja Meseta.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#F6F2E9",
-  "background_color": "#F6F2E9",
+  "theme_color": "#0D0D0E",
+  "background_color": "#0D0D0E",
   "icons": [
     {
       "src": "icon.svg",
