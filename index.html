@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Libreta Meseta</title>
+  <meta name="description" content="Cuaderno de entrenamiento y conteo de series directas semanales · La Meseta.">
+  <meta name="theme-color" content="#F6F2E9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Meseta">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="./icon.svg" alt="" width="34" height="34">
+        </div>
+        <div>
+          <h1 class="brand-title">Libreta Meseta</h1>
+          <p id="header-today-label" class="header-date">Cargando…</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="header-week-badge" class="week-badge" title="Resumen semanal">0 series</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-nav" aria-label="Navegación principal">
+      <button class="tab-btn is-active" type="button" data-tab="hoy" aria-controls="view-hoy" aria-selected="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+        <span>Hoy</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="semana" aria-controls="view-semana" aria-selected="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="3"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <span>Semana</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="historial" aria-controls="view-historial" aria-selected="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Historial</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="ajustes" aria-controls="view-ajustes" aria-selected="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09c-.64.07-1.15.49-1.51 1Z"/>
+        </svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+
+    <main class="app-main">
+      <!-- ==================== HOY ==================== -->
+      <section class="view is-active" id="view-hoy" aria-label="Sesión de hoy">
+        <div class="session-controls">
+          <div class="split-switcher" role="group" aria-label="Seleccionar día de rutina">
+            <button type="button" class="split-btn is-active" data-split="A">
+              <span class="split-code">Día A</span>
+              <span class="split-sub">Pecho · Espalda · Hombro</span>
+            </button>
+            <button type="button" class="split-btn" data-split="B">
+              <span class="split-code">Día B</span>
+              <span class="split-sub">Bíceps · Tríceps · Pierna</span>
+            </button>
+            <button type="button" class="split-btn" data-split="C">
+              <span class="split-code">Extra</span>
+              <span class="split-sub">Libre</span>
+            </button>
+          </div>
+
+          <div class="date-row">
+            <label for="session-date" class="field-label">Fecha de la sesión</label>
+            <input type="date" id="session-date" class="date-input">
+          </div>
+        </div>
+
+        <div id="last-session-hint" class="hint-card" role="note">
+          Sin registros previos para este día. Empieza anotando tus series efectivas.
+        </div>
+
+        <section class="timer-bar" aria-label="Temporizador de descanso">
+          <div class="timer-main">
+            <span class="timer-label">Descanso</span>
+            <output id="timer-display" class="timer-display" aria-live="off">01:30</output>
+          </div>
+          <div class="timer-presets" role="group" aria-label="Tiempos rápidos">
+            <button type="button" class="preset-btn" data-timer="20">20s</button>
+            <button type="button" class="preset-btn is-active" data-timer="90">1:30</button>
+            <button type="button" class="preset-btn" data-timer="120">2:00</button>
+            <button type="button" class="preset-btn" data-timer="180">3:00</button>
+          </div>
+          <div class="timer-actions">
+            <button type="button" id="timer-toggle" class="btn btn-primary btn-sm">Iniciar</button>
+            <button type="button" id="timer-reset" class="btn btn-ghost btn-sm">Reiniciar</button>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <h2 class="section-title">Ejercicios</h2>
+          <span class="section-meta">Series directas</span>
+        </div>
+
+        <div id="exercise-list" class="exercise-list" aria-live="polite"></div>
+
+        <button type="button" id="btn-add-exercise" class="btn btn-ghost btn-block add-exercise-btn">
+          + Añadir ejercicio
+        </button>
+
+        <footer class="session-footer">
+          <div class="notes-field">
+            <label for="session-notes" class="field-label">Notas de la sesión</label>
+            <textarea id="session-notes" class="notes-input" rows="2" placeholder="Sensaciones, bombeo, sueño o ajustes para la próxima…"></textarea>
+          </div>
+
+          <div class="session-summary-bar">
+            <div class="total-sets-box">
+              <span class="total-sets-label">Total directo</span>
+              <span id="session-total-sets" class="total-sets-value">0</span>
+            </div>
+            <div class="session-footer-actions">
+              <button type="button" id="btn-new-blank" class="btn btn-ghost">Limpiar</button>
+              <button type="button" id="btn-save-session" class="btn btn-primary">Guardar sesión</button>
+            </div>
+          </div>
+        </footer>
+
+        <dialog id="add-exercise-dialog" class="exercise-dialog" aria-labelledby="dialog-title">
+          <form method="dialog" id="exercise-form" class="dialog-form" novalidate>
+            <div class="dialog-head">
+              <h3 id="dialog-title" class="dialog-title">Añadir ejercicio</h3>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field-full">
+                <label for="ex-name" class="field-label">Nombre del ejercicio</label>
+                <input type="text" id="ex-name" class="text-input" placeholder="Ej. Jalón al pecho neutro" required>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="ex-muscle" class="field-label">Músculo directo</label>
+                <select id="ex-muscle" class="select-input" required>
+                  <option value="espalda">Espalda ⭐</option>
+                  <option value="biceps">Bíceps ⭐</option>
+                  <option value="pecho">Pecho</option>
+                  <option value="deltoide_lat">Deltoide lateral</option>
+                  <option value="deltoide_post">Deltoide posterior</option>
+                  <option value="deltoide_ant">Deltoide anterior</option>
+                  <option value="triceps">Tríceps</option>
+                  <option value="cuadriceps">Cuádriceps</option>
+                  <option value="isquios">Isquios / Glúteo</option>
+                  <option value="gemelo">Gemelo</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="ex-sets" class="field-label">Series directas</label>
+                <input type="number" id="ex-sets" class="number-input" min="0" max="20" step="1" value="3">
+              </div>
+
+              <div class="form-field">
+                <label for="ex-weight" class="field-label">Carga (kg)</label>
+                <input type="number" id="ex-weight" class="number-input" min="0" max="500" step="0.5" placeholder="0">
+              </div>
+
+              <div class="form-field">
+                <label for="ex-reps" class="field-label">Repeticiones</label>
+                <input type="text" id="ex-reps" class="text-input" placeholder="8-10" value="8-10">
+              </div>
+
+              <div class="form-field">
+                <label for="ex-rir" class="field-label">RIR objetivo</label>
+                <select id="ex-rir" class="select-input">
+                  <option value="0">0</option>
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="F">F</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label class="checkbox-row" for="ex-superset">
+                  <input type="checkbox" id="ex-superset">
+                  <span>Biserie (descanso corto 20–30 s)</span>
+                </label>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="ex-notes" class="field-label">Notas</label>
+                <input type="text" id="ex-notes" class="text-input" placeholder="Agarre, tempo, sensación…">
+              </div>
+            </div>
+
+            <div class="dialog-actions">
+              <button type="button" id="btn-cancel-exercise" class="btn btn-ghost">Cancelar</button>
+              <button type="button" id="btn-save-exercise" class="btn btn-primary">Guardar</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+
+      <!-- ==================== SEMANA ==================== -->
+      <section class="view" id="view-semana" aria-label="Resumen semanal">
+        <div class="week-nav">
+          <button type="button" id="btn-prev-week" class="icon-btn" aria-label="Semana anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          <span id="week-range-label" class="week-range-label">Semana actual</span>
+          <button type="button" id="btn-next-week" class="icon-btn" aria-label="Semana siguiente">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Series directas</span>
+            <strong id="kpi-total-sets" class="kpi-value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Sesiones</span>
+            <strong id="kpi-sessions" class="kpi-value">0</strong>
+          </article>
+          <article class="kpi-card kpi-card-priority">
+            <span class="kpi-label">Prioridades ⭐</span>
+            <strong id="kpi-priority-sets" class="kpi-value">0</strong>
+          </article>
+        </div>
+
+        <div id="week-days-strip" class="days-strip" aria-label="Días entrenados en la semana"></div>
+
+        <p class="counting-note">Solo se cuentan series directas (1,0 directa · 0,0 indirecta).</p>
+
+        <div class="section-head">
+          <h2 class="section-title">Volumen por músculo</h2>
+          <span class="section-meta">Objetivo semanal</span>
+        </div>
+
+        <div id="weekly-muscles" class="weekly-muscles"></div>
+      </section>
+
+      <!-- ==================== HISTORIAL ==================== -->
+      <section class="view" id="view-historial" aria-label="Historial de sesiones">
+        <div class="section-head">
+          <h2 class="section-title">Historial</h2>
+          <span class="section-meta">Entradas guardadas</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar sesiones por día">
+          <button type="button" class="filter-btn is-active" data-history-filter="all">Todas</button>
+          <button type="button" class="filter-btn" data-history-filter="A">Día A</button>
+          <button type="button" class="filter-btn" data-history-filter="B">Día B</button>
+          <button type="button" class="filter-btn" data-history-filter="C">Extra</button>
+        </div>
+
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <!-- ==================== AJUSTES ==================== -->
+      <section class="view" id="view-ajustes" aria-label="Ajustes y respaldo">
+        <section class="settings-block">
+          <div class="section-head">
+            <h2 class="section-title">Objetivos semanales</h2>
+            <span class="section-meta">Series directas (mín – máx)</span>
+          </div>
+          <div id="targets-editor" class="targets-editor"></div>
+        </section>
+
+        <section class="settings-block">
+          <div class="section-head">
+            <h2 class="section-title">Copia y datos</h2>
+            <span class="section-meta">LocalStorage</span>
+          </div>
+          <div class="data-actions">
+            <button type="button" id="btn-export-json" class="btn btn-ghost">Exportar JSON</button>
+            <button type="button" id="btn-import-json" class="btn btn-ghost">Importar JSON</button>
+            <input type="file" id="input-import-json" accept="application/json" hidden>
+            <button type="button" id="btn-export-csv" class="btn btn-ghost">Exportar CSV</button>
+            <button type="button" id="btn-seed-demo" class="btn btn-ghost">Cargar semana de ejemplo</button>
+            <button type="button" id="btn-clear-all" class="btn btn-danger">Borrar todos los datos</button>
+          </div>
+        </section>
+
+        <article class="doctrine-card">
+          <h2 class="doctrine-title">Doctrina rápida · La Meseta</h2>
+          <ul class="doctrine-list">
+            <li><strong>Conteo estricto:</strong> 1,0 serie directa · 0,0 indirecta.</li>
+            <li><strong>Repeticiones:</strong> rango base <code>6–12</code> reps limpias.</li>
+            <li><strong>Intensidad:</strong> <code>RIR 1–2</code> en prioridades y fallo ocasional.</li>
+            <li><strong>Descansos:</strong> <code>1,5–2 min</code> en aislados · <code>2–3 min</code> en básicos.</li>
+            <li><strong>Biseries bíceps + tríceps:</strong> <code>20–30 s</code> entre ejercicios, empezando por bíceps.</li>
+            <li><strong>Deltoides (semanal):</strong> <code>8–12</code> lateral · <code>3–6</code> posterior · <code>0–4</code> anterior.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
